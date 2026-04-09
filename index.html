@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodRush — Order Your Favorite Meals</title>
+  <meta name="description" content="Discover the best restaurants near you. Fresh food, fast delivery, and great prices — all on FoodRush." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">🍕</div>
+      Food<span>Rush</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link active">Restaurants</a></li>
+      <li><a href="tracking.html" class="nav-link">Track Order</a></li>
+      <li><a href="admin.html" class="nav-link">Admin</a></li>
+    </ul>
+    <div class="navbar-actions">
+      <a href="tracking.html" class="btn btn-ghost btn-sm">📦 Track Order</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Toast Container ─────────────────────────────────────── -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section class="hero" style="padding-top: 100px;">
+  <div class="container hero-content">
+    <div class="hero-badge">🔥 Delivering in 30–45 mins</div>
+    <h1>Hungry? We've Got You<br><span class="highlight">Covered.</span></h1>
+    <p>Explore top-rated restaurants, browse their menus, and get fresh food delivered right to your door.</p>
+    <div class="flex flex-center gap-12">
+      <a href="#restaurants" class="btn btn-primary btn-lg">
+        🍽️ Browse Restaurants
+      </a>
+      <a href="tracking.html" class="btn btn-outline btn-lg">Track Your Order</a>
+    </div>
+
+    <!-- Statistics Row -->
+    <div class="flex flex-center gap-16 mt-24" style="flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:1.6rem;font-weight:800;color:var(--primary);" id="stat-restaurants">—</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">Restaurants</div>
+      </div>
+      <div style="color:var(--border);font-size:1.4rem;">|</div>
+      <div style="text-align:center;">
+        <div style="font-size:1.6rem;font-weight:800;color:var(--primary);">30min</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">Avg. Delivery</div>
+      </div>
+      <div style="color:var(--border);font-size:1.4rem;">|</div>
+      <div style="text-align:center;">
+        <div style="font-size:1.6rem;font-weight:800;color:var(--primary);">⭐ 4.8</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);">Avg. Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Restaurants Section ─────────────────────────────────── -->
+<section class="section" id="restaurants">
+  <div class="container">
+    <div class="section-header">
+      <div class="flex" style="align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h2>🏪 Open Restaurants</h2>
+          <p class="text-secondary mt-8">All restaurants currently accepting orders</p>
+        </div>
+        <div class="flex gap-8">
+          <select class="form-control" id="cuisine-filter" style="width:auto;min-width:180px;" onchange="filterRestaurants()">
+            <option value="">All Cuisines</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="restaurants-loading" class="loading">
+      <div class="spinner"></div>
+      <span>Loading restaurants...</span>
+    </div>
+
+    <!-- Error State -->
+    <div id="restaurants-error" class="error-state hidden">
+      <div class="error-icon">😕</div>
+      <h3>Couldn't load restaurants</h3>
+      <p class="mt-8 text-muted">Make sure the backend server is running at <code>http://localhost:5000</code></p>
+      <button class="btn btn-primary mt-16" onclick="loadRestaurants()">Try Again</button>
+    </div>
+
+    <!-- Restaurants Grid -->
+    <div class="grid grid-auto" id="restaurants-grid"></div>
+
+    <!-- Empty State -->
+    <div id="restaurants-empty" class="error-state hidden">
+      <div class="error-icon">🍽️</div>
+      <h3>No restaurants found</h3>
+      <p class="mt-8 text-muted">Try a different filter or check back later</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer style="background:var(--bg-surface);border-top:1px solid var(--border);padding:32px 0;text-align:center;">
+  <div class="container">
+    <div class="navbar-brand" style="justify-content:center;margin-bottom:12px;">
+      <div class="logo-icon">🍕</div>
+      Food<span>Rush</span>
+    </div>
+    <p class="text-muted" style="font-size:0.88rem;">© 2026 FoodRush. Delivering happiness, one meal at a time.</p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order — FoodRush</title>
+  <meta name="description" content="Track your FoodRush order in real time with step-by-step updates." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">🍕</div>
+      Food<span>Rush</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Restaurants</a></li>
+      <li><a href="tracking.html" class="nav-link active">Track Order</a></li>
+      <li><a href="admin.html" class="nav-link">Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div class="page-wrapper">
+<div class="container-sm section-sm">
+
+  <div style="text-align:center;margin-bottom:40px;">
+    <h1>📦 Track Your Order</h1>
+    <p class="text-secondary mt-8">Enter your order ID to see real-time status updates</p>
+  </div>
+
+  <!-- Search Bar -->
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:40px;">
+    <div style="display:flex;gap:12px;">
+      <input type="number" id="order-id-input" class="form-control" placeholder="Enter Order ID (e.g. 1)"
+        style="font-size:1rem;" onkeydown="if(event.key==='Enter') trackOrder()" />
+      <button class="btn btn-primary" onclick="trackOrder()" id="track-btn" style="white-space:nowrap;padding:12px 28px;">
+        🔍 Track
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div id="tracking-loading" class="loading hidden">
+    <div class="spinner"></div>
+    <span>Fetching order details...</span>
+  </div>
+
+  <!-- Error -->
+  <div id="tracking-error" class="error-state hidden">
+    <div class="error-icon">😕</div>
+    <h3 id="tracking-error-msg">Order not found</h3>
+    <p class="mt-8 text-muted">Please check the order ID and try again</p>
+  </div>
+
+  <!-- Tracking Results -->
+  <div id="tracking-result" class="hidden">
+
+    <!-- Order Info Card -->
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;margin-bottom:28px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <div>
+          <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:4px;">ORDER</div>
+          <h2 style="font-size:1.4rem;" id="track-order-id">#—</h2>
+        </div>
+        <span id="track-order-status" class="order-status status-placed">placed</span>
+      </div>
+      <div class="divider"></div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;">
+        <div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Restaurant</div>
+          <div id="track-restaurant" style="font-weight:600;"></div>
+        </div>
+        <div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Total</div>
+          <div id="track-total" style="font-weight:700;color:var(--primary);font-size:1.1rem;"></div>
+        </div>
+        <div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Placed On</div>
+          <div id="track-date" style="font-weight:500;"></div>
+        </div>
+        <div>
+          <div style="font-size:0.78rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Delivery By</div>
+          <div id="track-delivery-person" style="font-weight:500;">Assigning...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Steps -->
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-bottom:28px;">
+      <h3 style="margin-bottom:28px;">🗺️ Order Progress</h3>
+      <div class="tracking-steps" id="tracking-steps">
+        <div class="tracking-progress-bar" id="tracking-progress-bar" style="width:0%"></div>
+        <!-- Steps injected by JS -->
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;">
+      <h3 style="margin-bottom:24px;">🕐 Update History</h3>
+      <ul class="timeline" id="tracking-timeline"></ul>
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/tracking.js"></script>
+</body>
+</html>

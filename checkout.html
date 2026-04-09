@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — FoodRush</title>
+  <meta name="description" content="Complete your order and get it delivered fast." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="navbar-brand">
+      <div class="logo-icon">🍕</div>
+      Food<span>Rush</span>
+    </a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Restaurants</a></li>
+      <li><a href="tracking.html" class="nav-link">Track Order</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ── Success Modal ─────────────────────────────────────────── -->
+<div id="success-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:9999;display:none;align-items:center;justify-content:center;">
+  <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-xl);padding:48px 40px;max-width:440px;width:90%;text-align:center;box-shadow:var(--shadow-lg);">
+    <div style="font-size:4rem;margin-bottom:16px;">🎉</div>
+    <h2 style="margin-bottom:12px;">Order Placed!</h2>
+    <p class="text-secondary">Your order has been received. Track your delivery below.</p>
+    <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:24px 0;">
+      <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:4px;">ORDER ID</div>
+      <div style="font-size:2rem;font-weight:800;color:var(--primary);" id="success-order-id">#—</div>
+    </div>
+    <a href="tracking.html" id="track-btn" class="btn btn-primary btn-block btn-lg">📦 Track My Order</a>
+    <a href="index.html" class="btn btn-ghost btn-block" style="margin-top:12px;">Order Again</a>
+  </div>
+</div>
+
+<div class="page-wrapper">
+  <div class="container section-sm">
+
+    <!-- Heading -->
+    <div style="margin-bottom:32px;">
+      <a href="javascript:history.back()" style="color:var(--text-muted);font-size:0.9rem;display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;">← Back to Menu</a>
+      <h1>Checkout</h1>
+      <p class="text-secondary mt-8">Fill in your details and place your order</p>
+    </div>
+
+    <!-- No Cart Warning -->
+    <div id="no-cart-warning" class="hidden">
+      <div class="error-state">
+        <div class="error-icon">🛒</div>
+        <h3>Your cart is empty!</h3>
+        <p class="mt-8 text-muted">Add items to your cart before checkout.</p>
+        <a href="index.html" class="btn btn-primary mt-16">Browse Restaurants</a>
+      </div>
+    </div>
+
+    <div id="checkout-content" class="checkout-layout hidden">
+
+      <!-- ── Left: Forms ───────────────────────────────────────── -->
+      <div style="display:flex;flex-direction:column;gap:24px;">
+
+        <!-- Customer Details -->
+        <div class="checkout-card">
+          <div class="checkout-card-header">
+            <span style="font-size:1.2rem;">👤</span>
+            <h3>Customer Details</h3>
+          </div>
+          <div class="checkout-card-body">
+            <div class="form-group">
+              <label class="form-label" for="customer-name">Full Name</label>
+              <input type="text" id="customer-name" class="form-control" placeholder="Enter your full name" required />
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="customer-email">Email Address</label>
+                <input type="email" id="customer-email" class="form-control" placeholder="you@email.com" required />
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="customer-phone">Phone Number</label>
+                <input type="tel" id="customer-phone" class="form-control" placeholder="10-digit number" required />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="checkout-card">
+          <div class="checkout-card-header">
+            <span style="font-size:1.2rem;">📍</span>
+            <h3>Delivery Address</h3>
+          </div>
+          <div class="checkout-card-body">
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="delivery-address">Full Address</label>
+              <textarea id="delivery-address" class="form-control" rows="3" placeholder="Flat no, Building, Street, Area, City, Pincode" required></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Method -->
+        <div class="checkout-card">
+          <div class="checkout-card-header">
+            <span style="font-size:1.2rem;">💳</span>
+            <h3>Payment Method</h3>
+          </div>
+          <div class="checkout-card-body">
+            <div class="payment-options">
+              <div class="payment-option">
+                <input type="radio" name="payment" id="pay-cash" value="cash" checked />
+                <label class="payment-label" for="pay-cash">
+                  <span class="payment-icon">💵</span>
+                  <span class="payment-name">Cash</span>
+                </label>
+              </div>
+              <div class="payment-option">
+                <input type="radio" name="payment" id="pay-card" value="card" />
+                <label class="payment-label" for="pay-card">
+                  <span class="payment-icon">💳</span>
+                  <span class="payment-name">Card</span>
+                </label>
+              </div>
+              <div class="payment-option">
+                <input type="radio" name="payment" id="pay-upi" value="upi" />
+                <label class="payment-label" for="pay-upi">
+                  <span class="payment-icon">📱</span>
+                  <span class="payment-name">UPI</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Right: Order Summary ───────────────────────────────── -->
+      <div style="position:sticky;top:88px;">
+        <div class="checkout-card">
+          <div class="checkout-card-header">
+            <span style="font-size:1.2rem;">🧾</span>
+            <h3>Order Summary</h3>
+          </div>
+          <div class="checkout-card-body">
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;font-weight:700;letter-spacing:0.05em;" id="summary-restaurant-name"></div>
+            <div id="order-summary-items"></div>
+            <div class="summary-total">
+              <span class="summary-total-label">Total Amount</span>
+              <span class="summary-total-amount" id="summary-total">₹0.00</span>
+            </div>
+          </div>
+          <div class="checkout-card-body" style="border-top:1px solid var(--border);padding-top:16px;">
+            <button class="btn btn-primary btn-block btn-lg" id="place-order-btn" onclick="placeOrder()">
+              🚀 Place Order
+            </button>
+            <p class="text-muted mt-8" style="font-size:0.78rem;text-align:center;">By placing your order, you agree to our terms</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
